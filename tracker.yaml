@@ -1,0 +1,29 @@
+video_path: 'video.mp4'
+model_path: 'best.pt'
+
+# --- Tespit (tüm sınıflar tracker'a girer; sınıf filtresi main.py'de) ---
+detect_conf: 0.30
+detect_iou: 0.50
+imgsz: 1280
+
+# --- Sınıf bazlı minimum güven (track sonrası) ---
+# cones: küçük/uzak | sign: daha seçici | number: tabela üstü küçük bbox
+class_conf:
+  cones: 0.32
+  sign: 0.48
+  number: 0.35
+
+# --- BoT-SORT: hareketli İKA kamerası + sabit engeller ---
+tracker_type: botsort
+track_high_thresh: 0.35
+track_low_thresh: 0.1
+new_track_thresh: 0.42
+track_buffer: 75
+match_thresh: 0.78
+fuse_score: true
+
+# Kamera hareket telafisi (sabit koniler/tabelalar görüntüde kayar)
+gmc_method: sparseOptFlow
+with_reid: false
+proximity_thresh: 0.5
+appearance_thresh: 0.85
